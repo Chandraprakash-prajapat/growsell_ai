@@ -47,13 +47,25 @@ The app derives order counts, return rates and platform charges from the uploade
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Meesho Payments report .xlsx] --> B[meesho_payments.py<br/>reads orders, ads, claims]
-    B --> C[calculations.py<br/>profit and return loss in Python]
-    C --> D[Streamlit pages<br/>Profit, Returns]
-    C --> E[agent.py<br/>Groq model + tools]
-    E --> F[Report and action items]
+flowchart TD
+    U[Seller uploads .xlsx] --> UI[Streamlit upload page]
+    UI --> P[meesho_payments.py<br/>Pandas read_excel + report parsing]
+    P --> DS[data_store.py<br/>normalized rows and seller-entered costs<br/>held in application memory]
+    DS --> C[calculations.py<br/>deterministic Python profit and return-loss functions]
+    C --> V[Streamlit views<br/>Profit Calculator and Return Loss Analyzer]
+
+    UI --> A[agent.py<br/>Groq tool-calling loop]
+    A <--> L[Groq LLM]
+    A --> T[Python tool functions]
+    T --> C
+    T --> DB[(SQLite<br/>saved action items and app data)]
+    L --> R[AI Advisor report]
+    R --> UI
 ```
+
+The upload path is deterministic: `pandas.read_excel` parses the workbook, `meesho_payments.py` normalizes order and settlement fields, and `data_store.py` keeps the current seller data in memory. The Streamlit pages call the Python calculation layer for totals and product-level breakdowns.
+
+The AI Advisor follows a separate tool-calling loop. Groq chooses from the registered tools in `agent.py`; those tool functions call the same Python calculation functions and return structured results to the model. The agent can also save action items through the SQLite-backed database. The model explains the returned figures; it does not compute the financial totals.
 
 **Python does all the money maths. The AI never calculates.** The agent calls tools (`get_profit_summary`, `get_profit_by_product`, `get_return_loss_by_product`, `simulate_return_reduction`, `save_action_item`), reads the numbers they return, and writes the advice. The agent is limited to 8 steps and tool errors are sent back to the model instead of crashing it.
 
@@ -63,6 +75,13 @@ How each order is counted (from the Payments report):
 - **RTO:** Meesho charges nothing, but the product is counted as lost.
 - **Customer return:** Meesho's return charge (read from the file, ₹205 in my shop) plus the lost product.
 - **Net profit** = delivered profit − return loss − ads + claims and compensation.
+
+## Architecture at a glance
+
+- **Parsing:** Pandas reads the uploaded Excel workbook; the parser extracts order payments, settlement amounts and ad deductions.
+- **Calculation:** plain Python functions calculate delivered profit, RTO/customer-return losses, product summaries and estimated return-reduction savings.
+- **Agent:** the Groq model requests tools; Python runs each tool and returns structured results. The loop has an 8-step limit.
+- **Presentation and persistence:** Streamlit presents seller-facing pages, while SQLite stores demo/application records and saved action items. Uploaded seller data is kept in memory for the current app session.
 
 ## Tech stack
 
