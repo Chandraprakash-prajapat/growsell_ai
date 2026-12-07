@@ -26,8 +26,12 @@ def _find_column(columns, start):
 
 def _short_name(raw):
     """Make a readable product name from the long marketplace title."""
-    text = re.sub(r"^\s*c\s*sun\s*enterprises\s*\|?\s*", "", str(raw), flags=re.I)
-    text = text.split("|")[0].strip() or str(raw)
+    text = str(raw).strip()
+    # Meesho exports can prefix the product title with a seller/store label.
+    # Drop that first segment generically instead of hardcoding a seller name.
+    if "|" in text:
+        text = text.split("|", 1)[1].strip()
+    text = text or str(raw).strip()
     return text[:42]
 
 
