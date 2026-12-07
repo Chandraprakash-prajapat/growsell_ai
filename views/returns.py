@@ -73,8 +73,8 @@ with tile("table"):
 
 with st.expander("What each loss means"):
     st.markdown("""
-- **RTO loss:** the order was cancelled before delivery. If the frame cannot be resold (custom frames), its manufacturing cost + packaging is lost.
+- **RTO loss:** the order was cancelled before delivery. If the product cannot be resold, its manufacturing or purchase cost + packaging is lost.
 - **Return charges:** the charge paid on every customer return.
-- **Damaged:** the frame came back damaged or is custom, so its manufacturing cost + packaging is lost.
+- **Damaged:** the product came back damaged or cannot be resold, so its product cost + packaging is lost.
 - **Return rate %:** (RTO + customer returns) ÷ total orders × 100
 """)
