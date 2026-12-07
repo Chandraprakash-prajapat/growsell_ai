@@ -113,7 +113,9 @@ docs/                   Screenshots
 2. Create a `.env` file in the project folder:
    ```
    GROQ_API_KEY=your_groq_key
-   SELLER_PASSWORD=choose_a_password\nMEESHO_SELLER_PREFIX= # optional: store label before '|' in exported product names
+   SELLER_PASSWORD=choose_a_password
+   # Optional: exact store prefix before "|" in exported product titles
+   MEESHO_SELLER_PREFIX=
    ```
 3. Install and run:
    ```
@@ -129,7 +131,7 @@ docs/                   Screenshots
    - Build command: `pip install -r requirements.txt`
    - Start command: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
    - Instance type: Free
-3. Environment variables: `GROQ_API_KEY`, `SELLER_PASSWORD`, `PYTHON_VERSION` = `3.12.7`.
+3. Environment variables: `GROQ_API_KEY`, `SELLER_PASSWORD`, `PYTHON_VERSION` = `3.12.7`. Add `MEESHO_SELLER_PREFIX` only when your exported product titles start with a known store label followed by `|`.
 
 ## Privacy
 
@@ -139,7 +141,7 @@ docs/                   Screenshots
 
 ## Assumptions and limits
 
-- Product cost is entered by the seller, because Meesho files do not contain it. It works with different products and prices; enter your own costs when testing. The starting cost is zero so the app does not assume a seller-specific value.
+- Product cost is entered by the seller, because Meesho files do not contain it. It works with different products and prices; enter your own costs when testing. The starting cost is zero rather than a seller-specific preset. The app requires a positive default cost before showing real-report profit calculations; you can then override individual SKU costs, including setting a genuinely zero-cost SKU to zero.
 - Every returned product (RTO and customer return) is counted as lost. This is a cautious assumption: a product that comes back in good condition could be sold again.
 - Insights are based on the reporting period in the uploaded file.
 - The AI's saving estimates use percentage reductions (for example, "return loss falls by 30%"). They are assumptions, not predictions.
