@@ -56,6 +56,15 @@ with tile("cost"):
         data_store.set_costs(default_cost, costs)
         st.rerun()
 
+# Do not calculate real-report profit until the seller supplies a cost basis.
+# A specific SKU can still be assigned a zero cost in the editor when that is correct.
+if state["default_cost"] <= 0:
+    st.warning(
+        "Enter a positive default product cost above before calculating profit. "
+        "You can set individual SKU costs in the table, including zero for a genuinely free-cost item."
+    )
+    st.stop()
+
 # ---- Row 3: what the file says
 s = profit_summary()
 cards = [
