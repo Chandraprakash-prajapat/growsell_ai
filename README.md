@@ -2,7 +2,7 @@
 
 **Know your real profit. Stop losing money on returns.**
 
-An AI agent for online sellers. Built and tested on my own Meesho shop, but it works for any product and any price. It reads a Meesho Payments report, shows the profit the seller really keeps, finds where returns and cancelled orders cost money, and tells the seller what to fix first.
+An AI agent for online sellers. Built around Meesho payment-report workflows; the calculations can be configured for different products and prices. It reads a Meesho Payments report, shows the profit the seller really keeps, finds where returns and cancelled orders cost money, and tells the seller what to fix first.
 
 **Live demo:** https://growsell-ai-k5lp.onrender.com
 (Seller tools are password protected. The free Render plan sleeps when idle, so the first load can take 30–50 seconds.)
@@ -15,18 +15,18 @@ An AI agent for online sellers. Built and tested on my own Meesho shop, but it w
 
 A marketplace dashboard shows **sales**. It does not show what a seller actually keeps after cancelled orders, RTO (orders returned before delivery), return charges, damaged products, shipping, fees and ads.
 
-In my own Meesho shop (October 2026 payments report, 286 orders):
+Illustrative example (use demo data or your own anonymized figures; no personal seller report is published here):
 
 | | |
 |---|---|
-| Sales on the dashboard | ₹63,886 |
-| Cancelled and returned orders | −₹11,392 |
-| Product cost, shipping, fees (Meesho deductions) | −₹32,677 |
-| Return loss (lost products and return charges) | −₹7,525 |
-| Ads, net of claims | −₹1,127 |
-| **Net profit** | **₹11,166** (21.3% of delivered sales) |
+| Sales on the dashboard | Example value |
+| Cancelled and returned orders | Example deduction |
+| Product cost, shipping and platform fees | Example deduction |
+| Return loss | Example deduction |
+| Ads, net of claims | Example adjustment |
+| **Net profit** | **Calculated from the uploaded report and seller-entered costs** |
 
-Other findings from the same file: 49 of 286 orders came back (about 17%), Meesho charges ₹205 on every customer return, and one product had a 31.8% return rate.
+The app derives order counts, return rates and platform charges from the uploaded report. Values vary by seller and reporting period.
 
 ## What it does
 
@@ -120,7 +120,7 @@ docs/                   Screenshots
 
 ## Assumptions and limits
 
-- Product cost is entered by the seller, because Meesho files do not contain it. It works for any product and any price. In my example numbers I used ₹95 per piece (my own cost for frame, print and packing).
+- Product cost is entered by the seller, because Meesho files do not contain it. It works for any product and any price. The seller enters product cost in the app; use your own costs when testing.
 - Every returned product (RTO and customer return) is counted as lost. This is a cautious assumption: a product that comes back in good condition could be sold again.
 - The results come from one month of data.
 - The AI's saving estimates use percentage reductions (for example, "return loss falls by 30%"). They are assumptions, not predictions.
