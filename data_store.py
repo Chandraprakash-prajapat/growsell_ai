@@ -4,7 +4,7 @@ One seller uses the tool at a time, so one shared store is enough. The data is l
 the server restarts, and "Clear my data" removes it at any time.
 """
 
-DEFAULT_COST = 95.0
+DEFAULT_COST = 0.0
 
 _STATE = {"rows": None, "ads_cost": 0.0, "file_name": "", "default_cost": DEFAULT_COST, "costs": {}}
 
