@@ -3,7 +3,7 @@
 Money in this file is exact: for every order it says what Meesho really paid after shipping,
 TCS and TDS. The only thing the file cannot know is the product cost, which the seller types.
 """
-import re
+import os
 
 import pandas as pd
 
@@ -25,15 +25,21 @@ def _find_column(columns, start):
 
 
 def _short_name(raw):
-    """Make a readable product name from the long marketplace title."""
-    text = str(raw).strip()
-    # Meesho exports can prefix the product title with a seller/store label.
-    # Drop that first segment generically instead of hardcoding a seller name.
-    if "|" in text:
-        text = text.split("|", 1)[1].strip()
-    text = text or str(raw).strip()
-    return text[:42]
+    """Return a concise product title without embedding a seller-specific name.
 
+    Set MEESHO_SELLER_PREFIX in .env when the export prefixes product titles
+    with the seller/store label (for example: "Store Label | Product Name").
+    Without a configured prefix, the first pipe-delimited segment is retained.
+    """
+    raw_text = str(raw).strip()
+    prefix = os.getenv("MEESHO_SELLER_PREFIX", "").strip()
+    if "|" in raw_text:
+        first, remainder = raw_text.split("|", 1)
+        if prefix and first.strip().casefold() == prefix.casefold():
+            raw_text = remainder.strip()
+        else:
+            raw_text = first.strip()
+    return (raw_text or str(raw).strip())[:42]
 
 def parse_payment_file(uploaded):
     """Parse the uploaded .xlsx. Returns (rows, ads_cost). Each row is one order."""
