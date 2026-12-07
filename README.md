@@ -73,7 +73,7 @@ How each order is counted (from the Payments report):
 
 - **Delivered:** sale amount − everything Meesho deducted (shipping, TCS, TDS) − product cost.
 - **RTO:** Meesho charges nothing, but the product is counted as lost.
-- **Customer return:** Meesho's return charge (read from the file, ₹205 in my shop) plus the lost product.
+- **Customer return:** the return charge recorded in the uploaded report plus the lost product.
 - **Net profit** = delivered profit − return loss − ads + claims and compensation.
 
 ## Architecture at a glance
