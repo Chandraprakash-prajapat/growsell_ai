@@ -25,20 +25,19 @@ def _find_column(columns, start):
 
 
 def _short_name(raw):
-    """Return a concise product title without embedding a seller-specific name.
+    """Return a concise product title, with an optional configured seller prefix.
 
-    Set MEESHO_SELLER_PREFIX in .env when the export prefixes product titles
-    with the seller/store label (for example: "Store Label | Product Name").
-    Without a configured prefix, the first pipe-delimited segment is retained.
+    Set MEESHO_SELLER_PREFIX in .env when an export begins with a known
+    store label followed by a pipe and the actual product name. Without a
+    configured match, retain the original title rather than guessing which
+    segment contains the product name.
     """
     raw_text = str(raw).strip()
     prefix = os.getenv("MEESHO_SELLER_PREFIX", "").strip()
-    if "|" in raw_text:
+    if prefix and "|" in raw_text:
         first, remainder = raw_text.split("|", 1)
-        if prefix and first.strip().casefold() == prefix.casefold():
+        if first.strip().casefold() == prefix.casefold():
             raw_text = remainder.strip()
-        else:
-            raw_text = first.strip()
     return (raw_text or str(raw).strip())[:42]
 
 def parse_payment_file(uploaded):
