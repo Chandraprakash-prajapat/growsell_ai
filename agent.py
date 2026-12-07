@@ -110,7 +110,7 @@ TOOLS = [
            "reduction_pct": {"type": "number", "description": "Percent reduction, for example 30"}},
           ["product_name", "reduction_pct"]),
     _tool("save_action_item", "Save one to-do item for the seller, with the expected saving in rupees.",
-          {"title": {"type": "string", "description": "Short action, for example 'Add bubble wrap for A4 frames'"},
+          {"title": {"type": "string", "description": "Short action, for example 'Improve packaging for the highest-loss product'"},
            "expected_saving": {"type": "number", "description": "Expected saving in rupees"}},
           ["title"]),
 ]
