@@ -113,7 +113,7 @@ docs/                   Screenshots
 2. Create a `.env` file in the project folder:
    ```
    GROQ_API_KEY=your_groq_key
-   SELLER_PASSWORD=choose_a_password
+   SELLER_PASSWORD=choose_a_password\nMEESHO_SELLER_PREFIX= # optional: store label before '|' in exported product names
    ```
 3. Install and run:
    ```
@@ -139,9 +139,9 @@ docs/                   Screenshots
 
 ## Assumptions and limits
 
-- Product cost is entered by the seller, because Meesho files do not contain it. It works for any product and any price. The seller enters product cost in the app; use your own costs when testing.
+- Product cost is entered by the seller, because Meesho files do not contain it. It works with different products and prices; enter your own costs when testing. The starting cost is zero so the app does not assume a seller-specific value.
 - Every returned product (RTO and customer return) is counted as lost. This is a cautious assumption: a product that comes back in good condition could be sold again.
-- The results come from one month of data.
+- Insights are based on the reporting period in the uploaded file.
 - The AI's saving estimates use percentage reductions (for example, "return loss falls by 30%"). They are assumptions, not predictions.
 - The demo data shown without an upload is sample data, not a real shop.
 
